@@ -62,5 +62,12 @@ int platform_read(platform_t *plt, platform_access_type_t access_type,
 
 int platform_write(platform_t *plt, platform_access_type_t access_type,
 				   uint32_t addr, uint32_t data) {
-	// TODO
+	uint32_t offset = addr - RAM_START;
+	if (offset >= RAM_SIZE || offset % 4 != 0) {
+		return -1;
+	}
+	uint32_t array_indice = offset / 4;
+	plt->memory[array_indice] = data;
+
+	return 0;
 }
