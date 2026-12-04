@@ -1,38 +1,46 @@
 #ifndef MINIRISC_PLATFORM_H
 #define MINIRISC_PLATFORM_H
 
-#include <inttypes.h>
+#define MEGABYTE (1024 * 1024)
 
+#define RAM_START 0x80000000
+#define RAM_SIZE 32 * MEGABYTE
+
+#define CHAR_OUT_START 0x10000000
+#define CHAR_OUT_SIZE 12
+
+#include <inttypes.h>
 
 /**
  * Definition of a platform object
  */
 typedef struct {
-    uint32_t *memory;
+	uint32_t *memory;
 } platform_t;
 
 /**
  * Type of memory acess
  */
 typedef enum {
-    PLATFORM_ACCESS_BYTE = 0, //  8 bits
-    PLATFORM_ACCESS_HALF = 1, // 16 bits
-    PLATFORM_ACCESS_WORD = 3  // 32 bits
+	PLATFORM_ACCESS_BYTE = 0, //  8 bits -> 4 * 2^(1 + 0)
+	PLATFORM_ACCESS_HALF = 1, // 16 bits -> 4 * 2^(1 + 1)
+	PLATFORM_ACCESS_WORD = 2  // 32 bits -> 4 * 2^(1 + 2)
 } platform_access_type_t;
 
 /**
- * Error codes returned by a platform read/write access. 
+ * Error codes returned by a platform read/write access.
  */
 typedef enum {
-	PLATFORM_OK = 0,                // OK, no error
-	PLATFORM_MISALIGNED_ACCESS = 1, // address is not aligned according to the access type
-	PLATFORM_ACCESS_FAULT = 2       // trying to access an unpopulated memory region
+	PLATFORM_OK = 0, // OK, no error
+	PLATFORM_MISALIGNED_ACCESS =
+		1, // address is not aligned according to the access type
+	PLATFORM_ACCESS_FAULT = 2 // trying to access an unpopulated memory region
 } platform_error_t;
 
 /**
  * Allocates an initializes a new platform and its memory.
  */
-platform_t* platform_new();
+platform_t *platform_new();
 
 /**
  * Cleanup the platform's allocated memories, and the platform object itself.
@@ -47,7 +55,8 @@ void platform_free(platform_t *platform);
  * @param data     The item is placed in data.
  * @return         0 on success, -1 on error (illegal or misaligned access)
  */
-int platform_read(platform_t *plt, platform_access_type_t access_type, uint32_t addr, uint32_t *data);
+int platform_read(platform_t *plt, platform_access_type_t access_type,
+				  uint32_t addr, uint32_t *data);
 
 /**
  * Write one item to the platform.
@@ -57,7 +66,8 @@ int platform_read(platform_t *plt, platform_access_type_t access_type, uint32_t 
  * @param data     The item to write
  * @return         0 on success, -1 on error (illegal or misaligned access)
  */
-int platform_write(platform_t *plt, platform_access_type_t access_type, uint32_t addr, uint32_t data);
+int platform_write(platform_t *plt, platform_access_type_t access_type,
+				   uint32_t addr, uint32_t data);
 
 /**
  * Read the file named file_name and write its content
@@ -65,6 +75,5 @@ int platform_write(platform_t *plt, platform_access_type_t access_type, uint32_t
  * @return 0 on success, -1 on error (cannot open file, etc)
  */
 int platform_load_program(platform_t *plt, const char *file_name);
-
 
 #endif /* MINIRISC_PLATFORM_H */
