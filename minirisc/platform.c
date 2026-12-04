@@ -32,7 +32,7 @@ int platform_load_program(platform_t *plt, const char *file_name) {
 		return -1;
 	}
 	fseek(f, 0, SEEK_END);
-	long file_size = ftell(f);
+	unsigned long file_size = ftell(f);
 	fseek(f, 0, SEEK_SET);
 	if (file_size < 0 || file_size > RAM_SIZE) {
 		fclose(f);
