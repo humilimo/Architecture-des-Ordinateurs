@@ -50,6 +50,7 @@ int platform_load_program(platform_t *plt, const char *file_name)
 		return -1;
 	}
 	fclose(f);
+	
 	return 0;
 }
 

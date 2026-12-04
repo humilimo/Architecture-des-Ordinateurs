@@ -1,3 +1,4 @@
 build
 *.o
 gold_vm/gold_vm
+compile_commands.json
