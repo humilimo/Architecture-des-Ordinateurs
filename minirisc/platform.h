@@ -2,7 +2,9 @@
 #define MINIRISC_PLATFORM_H
 #define MEGABYTE (1024 * 1024)
 #define RAM_START 0x80000000
+#define RAM_SIZE 32 * MEGABYTE
 #define CHAR_OUT_START 0x10000000
+#define CHAR_OUT_SIZE 12
 
 #include <inttypes.h>
 
