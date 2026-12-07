@@ -61,15 +61,10 @@ int platform_read(platform_t *plt, platform_access_type_t access_type,
 	uint32_t word = plt->memory[array_indice];
 
 	word >>= movement;
-	switch (access_type) {
-	case PLATFORM_ACCESS_BYTE:
+	if (access_type == PLATFORM_ACCESS_BYTE) {
 		word &= 0xFF;
-		break;
-	case PLATFORM_ACCESS_HALF:
+	} else if (access_type == PLATFORM_ACCESS_HALF) {
 		word &= 0xFFFF;
-		break;
-	default:
-		break;
 	}
 
 	*data = word;
