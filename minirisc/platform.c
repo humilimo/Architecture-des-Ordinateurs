@@ -1,4 +1,5 @@
 #include "platform.h"
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -51,10 +52,10 @@ int platform_load_program(platform_t *plt, const char *file_name) {
 int platform_read(platform_t *plt, platform_access_type_t access_type,
 				  uint32_t addr, uint32_t *data) {
 	uint32_t offset = addr - RAM_START;
-	if (offset >= RAM_SIZE || offset % 4 != 0) {
+	if (offset >= RAM_SIZE || offset % (uint32_t)pow(2, access_type) != 0) {
 		return -1;
 	}
-	uint32_t array_indice = offset / 4;
+	uint32_t array_indice = offset / (uint32_t)pow(2, access_type);
 	*data = plt->memory[array_indice];
 
 	return 0;
@@ -63,10 +64,10 @@ int platform_read(platform_t *plt, platform_access_type_t access_type,
 int platform_write(platform_t *plt, platform_access_type_t access_type,
 				   uint32_t addr, uint32_t data) {
 	uint32_t offset = addr - RAM_START;
-	if (offset >= RAM_SIZE || offset % 4 != 0) {
+	if (offset >= RAM_SIZE || offset % (uint32_t)pow(2, access_type) != 0) {
 		return -1;
 	}
-	uint32_t array_indice = offset / 4;
+	uint32_t array_indice = offset / (uint32_t)pow(2, access_type);
 	plt->memory[array_indice] = data;
 
 	return 0;

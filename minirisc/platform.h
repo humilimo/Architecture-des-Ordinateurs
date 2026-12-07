@@ -22,9 +22,9 @@ typedef struct {
  * Type of memory acess
  */
 typedef enum {
-	PLATFORM_ACCESS_BYTE = 0, //  8 bits -> 4 * 2^(1 + 0)
-	PLATFORM_ACCESS_HALF = 1, // 16 bits -> 4 * 2^(1 + 1)
-	PLATFORM_ACCESS_WORD = 2  // 32 bits -> 4 * 2^(1 + 2)
+	PLATFORM_ACCESS_BYTE = 0, //  8 bits -> 2^(0) bytes
+	PLATFORM_ACCESS_HALF = 1, // 16 bits -> 2^(1) bytes
+	PLATFORM_ACCESS_WORD = 2  // 32 bits -> 2^(2) bytes
 } platform_access_type_t;
 
 /**
