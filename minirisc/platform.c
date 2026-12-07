@@ -81,10 +81,21 @@ int platform_write(platform_t *plt, platform_access_type_t access_type,
 	uint32_t array_indice = offset / 4;
 	uint32_t position = offset % 4;
 	uint32_t movement = position * 8;
+	uint32_t word = plt->memory[array_indice];
+	uint32_t mask;
 
-	array_indice >>= movement;
+	if (access_type == PLATFORM_ACCESS_BYTE) {
+		mask = 0xFF;
+	} else if (access_type == PLATFORM_ACCESS_HALF) {
+		mask = 0xFFFF;
+	} else {
+		mask = 0xFFFFFFFF;
+	}
 
-	plt->memory[array_indice] = data;
+	word &= ~(mask << movement);
+	word |= (data & mask) << movement;
+
+	plt->memory[array_indice] = word;
 
 	return 0;
 }
