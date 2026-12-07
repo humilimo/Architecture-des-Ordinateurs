@@ -55,7 +55,7 @@ int platform_read(platform_t *plt, platform_access_type_t access_type,
 	if (offset >= RAM_SIZE || offset % (uint32_t)pow(2, access_type) != 0) {
 		return -1;
 	}
-	uint32_t array_indice = offset / (uint32_t)pow(2, access_type);
+	uint32_t array_indice = offset / 4;
 	*data = plt->memory[array_indice];
 
 	return 0;
@@ -67,7 +67,7 @@ int platform_write(platform_t *plt, platform_access_type_t access_type,
 	if (offset >= RAM_SIZE || offset % (uint32_t)pow(2, access_type) != 0) {
 		return -1;
 	}
-	uint32_t array_indice = offset / (uint32_t)pow(2, access_type);
+	uint32_t array_indice = offset / 4;
 	plt->memory[array_indice] = data;
 
 	return 0;
