@@ -56,7 +56,23 @@ int platform_read(platform_t *plt, platform_access_type_t access_type,
 		return -1;
 	}
 	uint32_t array_indice = offset / 4;
-	*data = plt->memory[array_indice];
+	uint32_t position = offset % 4;
+	uint32_t movement = position * 8;
+	uint32_t word = plt->memory[array_indice];
+
+	word >>= movement;
+	switch (access_type) {
+	case PLATFORM_ACCESS_BYTE:
+		word &= 0xFF;
+		break;
+	case PLATFORM_ACCESS_HALF:
+		word &= 0xFFFF;
+		break;
+	default:
+		break;
+	}
+
+	*data = word;
 
 	return 0;
 }
@@ -68,6 +84,11 @@ int platform_write(platform_t *plt, platform_access_type_t access_type,
 		return -1;
 	}
 	uint32_t array_indice = offset / 4;
+	uint32_t position = offset % 4;
+	uint32_t movement = position * 8;
+
+	array_indice >>= movement;
+
 	plt->memory[array_indice] = data;
 
 	return 0;
